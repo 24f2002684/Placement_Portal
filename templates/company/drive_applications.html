@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-9">
+        <h2 class="text-primary">Applications for {{ drive.job_title }}</h2>
+        <p class="text-muted">Deadline: {{ drive.deadline.strftime('%Y-%m-%d %H:%M') }} | Status: {{ drive.status }}</p>
+    </div>
+    <div class="col-md-3 text-end">
+        <a href="{{ url_for('company_dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                    <tr>
+                        <td>{{ app.student.name }}</td>
+                        <td>{{ app.student.email }}</td>
+                        <td>{{ app.student.contact }}</td>
+                        <td>{{ app.date_applied.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            {% if app.status == 'Applied' %}
+                                <span class="badge badge-applied">Applied</span>
+                            {% elif app.status == 'Shortlisted' %}
+                                <span class="badge badge-shortlisted">Shortlisted</span>
+                            {% elif app.status == 'Selected' %}
+                                <span class="badge badge-selected">Selected</span>
+                            {% elif app.status == 'Rejected' %}
+                                <span class="badge badge-rejected">Rejected</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('update_application', id=app.id) }}" class="d-flex">
+                                <select name="status" class="form-select form-select-sm me-2" style="width: auto;">
+                                    <option value="Applied" {% if app.status == 'Applied' %}selected{% endif %}>Applied</option>
+                                    <option value="Shortlisted" {% if app.status == 'Shortlisted' %}selected{% endif %}>Shortlisted</option>
+                                    <option value="Selected" {% if app.status == 'Selected' %}selected{% endif %}>Selected</option>
+                                    <option value="Rejected" {% if app.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-info">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4">No applications received yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

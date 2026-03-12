@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-9">
+        <h2 class="text-primary">My Application History</h2>
+    </div>
+    <div class="col-md-3 text-end">
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                    <tr>
+                        <td class="text-primary fw-medium">{{ app.drive.job_title }}</td>
+                        <td>{{ app.drive.company.name }}</td>
+                        <td>{{ app.date_applied.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            {% if app.status == 'Applied' %}
+                                <span class="badge badge-applied">Applied</span>
+                            {% elif app.status == 'Shortlisted' %}
+                                <span class="badge badge-shortlisted">Shortlisted</span>
+                            {% elif app.status == 'Selected' %}
+                                <span class="badge badge-selected"><i class="bi bi-check-circle"></i> Selected!</span>
+                            {% elif app.status == 'Rejected' %}
+                                <span class="badge badge-rejected">Rejected</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4">You have not applied for any placement drives yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

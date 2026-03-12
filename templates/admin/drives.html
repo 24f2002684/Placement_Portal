@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col">
+        <h2 class="text-primary">Manage Placement Drives</h2>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Applications</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for drive in drives %}
+                    <tr>
+                        <td>{{ drive.id }}</td>
+                        <td>{{ drive.company.name }}</td>
+                        <td>{{ drive.job_title }}</td>
+                        <td>{{ drive.deadline.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            {% if drive.status == 'Pending' %}
+                                <span class="badge badge-pending">Pending</span>
+                            {% elif drive.status == 'Approved' %}
+                                <span class="badge badge-approved">Approved</span>
+                            {% else %}
+                                <span class="badge badge-closed">Closed</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ drive.applications|length }}</td>
+                        <td>
+                            {% if drive.status == 'Pending' %}
+                                <a href="{{ url_for('approve_drive', id=drive.id) }}" class="btn btn-sm btn-success">Approve</a>
+                                <a href="{{ url_for('reject_drive', id=drive.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Reject and Delete?');">Reject</a>
+                            {% else %}
+                                <span class="text-muted">No actions</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center">No drives found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2 class="text-primary">Admin Dashboard</h2>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Students</h5>
+                <h1 class="display-4 text-primary">{{ students }}</h1>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <a href="{{ url_for('admin_students') }}" class="btn btn-outline-info btn-sm">Manage Students</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Companies</h5>
+                <h1 class="display-4 text-primary">{{ companies }}</h1>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <a href="{{ url_for('admin_companies') }}" class="btn btn-outline-danger btn-sm">Manage Companies</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Placement Drives</h5>
+                <h1 class="display-4 text-primary">{{ drives }}</h1>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <a href="{{ url_for('admin_drives') }}" class="btn btn-outline-success btn-sm">Manage Drives</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Applications</h5>
+                <h1 class="display-4 text-primary">{{ applications }}</h1>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <span class="text-muted small">All time records</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
